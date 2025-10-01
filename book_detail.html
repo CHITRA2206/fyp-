@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }}</title>
+    
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <!-- Book Detail Page Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/book-detail.css') }}">
+    
+    <!-- Google Fonts for an Elegant Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <h1 class="book-detail-title">{{ book.title }}</h1>
+    <a href="{{ url_for('browse') }}" class="back-link">← Back to Browse</a>
+</header>
+
+<div class="book-detail-container">
+    <!-- Book Cover Image -->
+    <div class="book-detail-image">
+        <img src="{{ url_for('static', filename='assets/images/' + (book.image or 'default.jpg')) }}" 
+             alt="{{ book.title }}" class="book-cover">
+    </div>
+
+    <!-- Book Details -->
+    <div class="book-container">
+        <div class="book-details">
+            <h2>{{ book.title }}</h2>
+            
+            <p><strong>Author:</strong> {{ book.author }}</p>
+    
+            {% if book.publisher %}
+                <p><strong>Publisher:</strong> {{ book.publisher }}</p>
+            {% endif %}
+    
+            {% if book.edition %}
+                <p><strong>Edition:</strong> {{ book.edition }}</p>
+            {% endif %}
+    
+            {% if book.genre %}
+                <p><strong>Genre:</strong> {{ book.genre }}</p>
+            {% endif %}
+    
+            {% if book.year_published %}
+                <p><strong>Year Published:</strong> {{ book.year_published }}</p>
+            {% endif %}
+    
+            {% if book.isbn %}
+                <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+            {% endif %}
+    
+            {% if book.condition %}
+                <p><strong>Condition:</strong> {{ book.condition }}</p>
+            {% endif %}
+    
+            {% if book.format %}
+                <p><strong>Format:</strong> {{ book.format }}</p>
+            {% endif %}
+    
+            {% if book.dimensions %}
+                <p><strong>Dimensions:</strong> {{ book.dimensions }}</p>
+            {% endif %}
+    
+            {% if book.pages %}
+                <p><strong>Pages:</strong> {{ book.pages }}</p>
+            {% endif %}
+    
+            <p><strong>Price:</strong> <span class="book-price">${{ book.price }}</span></p>
+    
+            {% if book.description %}
+                <p><strong>About This Item:</strong> {{ book.description }}</p>
+            {% endif %}
+    
+            <p class="special-features">⭐ Classic Literature</p>
+            <p class="special-features">📖 A Must-Read for Book Lovers</p>
+            
+            <!-- Add to Cart Button -->
+            <button class="add-to-cart" 
+                    data-title="{{ book.title }}"
+                    data-author="{{ book.author }}" 
+                    data-price="{{ book.price }}"
+                    data-image="{{ book.image or 'default.jpg' }}">
+                🛒 Add to Cart
+            </button>
+        </div>
+    </div>
+    
+</div>
+
+<!-- Include JavaScript -->
+<script src="{{ url_for('static', filename='book_details.js') }}"></script>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 Antiq AI Books | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

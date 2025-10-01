@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antique Books Search & Chatbot</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.ico') }}">
+
+    <!-- Link to External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Header with Navigation -->
+    <header>
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Antique Books Logo" class="logo">
+            <h1 class="site-title">Antiq Ai Books</h1>
+        </div>
+        <nav>
+            <ul class="navbar">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('browse') }}">Browse Collection</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+        <h1 class="welcome-title">📖✨ Unravel the Mysteries of the Past, One Page at a Time! ✨📖</h1>
+        <p class="welcome-text">Welcome to AntiqAI Books, your ultimate destination for exploring and authenticating antique books. Whether you're a passionate collector, a historian, or a book lover, our platform is designed to guide you through the fascinating world of vintage literature.</p>
+        <ul class="welcome-list">
+            <li>🔍 Discover hidden literary gems</li>
+            <li>😃 Authenticate rare books with precision</li>
+            <li>📚 Preserve the stories of the past for future generations</li>
+        </ul>
+        <p class="welcome-text">Every book holds a story beyond its pages, and we are here to help you uncover its legacy. Start your journey today and immerse yourself in the timeless beauty of antique books!</p>
+    </div>
+    
+    <!-- Book Search Feature -->
+    <form id="searchForm">
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search for a book...">
+            <button type="submit">Search</button>
+        </div>
+    </form>
+
+    <!-- Book Results -->
+    <div id="book-list">
+        <!-- Books will be dynamically displayed here -->
+        <div class="table-container" id="bookTableContainer" style="display: none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Material Type</th>
+                        <th>Item Barcode</th>
+                        <th>Call Number</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody id="bookResults">
+                    <!-- Book details will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Chatbot Integration -->
+    <!-- Kommunicate Chatbot -->
+    <script type="text/javascript">
+        (function(d, m) {
+            var kommunicateSettings = {
+                "appId": "a925d77b7abb1af1ade75da3ba3a5520",
+                "popupWidget": true,
+                "automaticChatOpenOnNavigation": true
+            };
+            var s = document.createElement("script");
+            s.type = "text/javascript";
+            s.async = true;
+            s.src = "https://widget.kommunicate.io/v2/kommunicate.app";
+            var h = document.getElementsByTagName("head")[0];
+            h.appendChild(s);
+            window.kommunicate = m;
+            m._globals = kommunicateSettings;
+        })(document, window.kommunicate || {});
+    </script>
+
+    <!-- JavaScript Files -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Antiq AI Books | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Antique Books</title>
+
+    <!-- Link to External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Antique Books Logo" class="logo">
+            <h1 class="site-title">Antiq AI Books</h1>
+        </div>
+        <nav>
+            <ul class="navbar">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('browse') }}">Browse Collection</a></li>
+                <li><a href="{{ url_for('about') }}" class="active">About Us</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- About Us Section with Background -->
+    <section class="about-section">
+        <div class="about-content">
+            <h1>About Us</h1>
+            <div class="intro">
+                <p><strong>Antique Books Search</strong> is dedicated to preserving the legacy of books and making historical knowledge accessible to everyone. Our collection features <strong>rare, historical, and antique books</strong> from various periods and genres. From medieval manuscripts to 19th-century classics, we strive to offer an <em>immersive experience</em> for book lovers, historians, and collectors alike.Our mission is to bring the lost treasures of the past to the present. By providing access to these extraordinary works, we hope to spark a renewed interest in historical literature and book preservation.</p>
+            </div>
+
+            <div class="history">
+                <h2>History of Our Collection</h2>
+                <p>Founded in 1995, our collection began with a single box of forgotten books, tucked away in a dusty attic. Over the years, the collection grew into an extraordinary archive of rare books from across the world, covering multiple centuries and regions. Each book tells a unique story, and many have been painstakingly restored to preserve their history for future generations.</p>
+                <p>We carefully curate our collection to ensure that each piece is not only rare but also represents an important moment in history. Whether it's an ancient manuscript, a first edition, or a historically significant text, every book has its own place in our journey.</p>
+            </div>
+
+            <!-- Section for Team with cards -->
+            <div class="team">
+                <h2>Meet the Team</h2>
+                <div class="team-members">
+                    <div class="team-member">
+                        <img src="{{ url_for('static', filename='assets/images/chitra.png') }}" alt="CHITRA A/P TAMIL CHELVAN">
+                        <h3>CHITRA A/P TAMIL CHELVAN</h3>
+                        <p>Chief Curator</p>
+                        <p>Chitra has over 20 years of experience in book preservation and has curated some of the most significant collections in the world.</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="{{ url_for('static', filename='assets/images/seetha.png') }}" alt="SEETHA A/P MANOGARAN">
+                        <h3>SEETHA A/P MANOGARAN</h3>
+                        <p>Historian</p>
+                        <p>Seetha specializes in 19th-century literature and is dedicated to researching the historical significance of each book in our collection.</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="{{ url_for('static', filename='assets/images/jayaraj.png') }}" alt="JAYARAJ A/L SIVAKUMAR">
+                        <h3>JAYARAJ A/L SIVAKUMAR</h3>
+                        <p>Restoration Expert</p>
+                        <p>Jayaraj brings old books back to life, carefully repairing damaged pages and bindings while maintaining their historical integrity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New section: Book Preservation -->
+            <div class="preservation">
+                <h2>Book Preservation</h2>
+                <p>Preserving antique books requires expert knowledge and care. Our team employs a combination of modern techniques and traditional methods to restore and protect our books. We use acid-free paper, high-quality adhesives, and climate-controlled storage to ensure that each book lasts for generations to come.</p>
+            </div>
+
+            <blockquote>
+                <p>“A room without books is like a body without a soul.” – Marcus Tullius Cicero</p>
+            </blockquote>
+
+            <p>We invite you to explore our collection and join us in our mission to rediscover literary treasures and uncover the stories behind these timeless works. If you're a book lover, historian, or collector, there’s always something special waiting for you in our collection.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Antiq AI Books | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Antique Books</title>
+
+    <!-- Link to External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Antique Books Logo" class="logo">
+            <h1 class="site-title">Antiq Ai Books</h1>
+        </div>
+        <nav>
+            <ul class="navbar">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('browse') }}">Browse Collection</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li><a href="{{ url_for('contact') }}" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <h1>Contact Us</h1>
+        
+        <div class="contact-container">
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h2>Get in Touch</h2>
+                <form id="contactForm">
+                    <label for="name">Your Name:</label>
+                    <input type="text" id="name" name="name" required>
+
+                    <label for="email">Your Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="subject">Subject:</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Select a subject...</option>
+                        <option value="book_authentication">Book Authentication</option>
+                        <option value="rare_books">Rare Books Inquiry</option>
+                        <option value="general">General Inquiry</option>
+                    </select>
+
+                    <label for="message">Your Message:</label>
+                    <textarea id="message" name="message" rows="4" required></textarea>
+
+                    <button type="submit">Send Message</button>
+                </form>
+                <p id="responseMessage" class="hidden"></p>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="contact-details">
+                <h2>Our Locations</h2>
+                <div class="location">
+                    <h3>New York</h3>
+                    <p>123 Library Street, New York, NY 10022</p>
+                    <p><strong>Phone:</strong> (212) 555-1234</p>
+                    <p><strong>Hours:</strong> 10am - 6pm (Mon - Sat)</p>
+                    <button class="details-btn">Details</button>
+                </div>
+
+                <div class="location">
+                    <h3>London</h3>
+                    <p>456 Book Lane, London, UK</p>
+                    <p><strong>Phone:</strong> +44 20 7946 0123</p>
+                    <p><strong>Hours:</strong> 9am - 5pm (Mon - Fri)</p>
+                    <button class="details-btn">Details</button>
+                </div>
+
+                <div class="location">
+                    <h3>Philadelphia</h3>
+                    <p>789 Archive Blvd, Philadelphia, PA</p>
+                    <p><strong>Phone:</strong> (215) 555-5678</p>
+                    <p><strong>Hours:</strong> 9am - 5pm (By Appointment Only)</p>
+                    <button class="details-btn">Details</button>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Questions?</h3>
+                    <p>Call or Email for Assistance</p>
+                    <p><strong>1-800-99-BOOKS</strong></p>
+                    <p><a href="mailto:support@antiquebooks.com">support@antiquebooks.com</a></p>
+                    <button class="details-btn">Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Antiq AI Books | All Rights Reserved</p>
+    </footer>
+
+    <!-- Link to External JavaScript -->
+    <script src="{{ url_for('static', filename='/contact.js') }}"></script>
+
+</body>
+</html>

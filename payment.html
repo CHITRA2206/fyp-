@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary</title>
+    <link rel="stylesheet" href="/static/payment.css"> <!-- ✅ Ensure correct path -->
+</head>
+<body>
+    <div class="payment-container">
+        <h1>💳 Order Summary</h1>
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="order-list">
+                <!-- Order items will be dynamically inserted here -->
+            </tbody>
+        </table>
+        <p id="final-price">Total: $0.00</p>
+        <button id="confirm-payment">✅ Confirm Payment</button>
+        <a href="/cart" class="go-back">← Back to Cart</a>
+    </div>
+
+    <footer class="footer">
+        &copy; 2025 Antiq AI Books | All Rights Reserved
+    </footer>
+
+    <script src="/static/payment.js"></script> <!-- ✅ Ensure correct path -->
+</body>
+</html>
